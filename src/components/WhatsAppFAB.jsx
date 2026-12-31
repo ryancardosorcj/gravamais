@@ -6,7 +6,7 @@ import { whatsappLink } from '../data/site';
 /* Botão flutuante de WhatsApp.
    Só aparece depois do hero — antes disso o CTA principal já está na tela
    e um FAB competiria com ele. */
-export default function WhatsAppFAB() {
+export default function WhatsAppFAB({ href = whatsappLink }) {
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function WhatsAppFAB() {
     <AnimatePresence>
       {visivel && (
         <motion.a
-          href={whatsappLink}
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Fale Conosco no WhatsApp"

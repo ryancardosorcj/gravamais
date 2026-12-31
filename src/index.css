@@ -711,6 +711,90 @@
   /* Sem estrelas: os itens são separados pelo próprio gap do trilho. */
   .ticker-item + .ticker-item { }
 
+  /* ---------- /aniversarios · "Como a gente filma" ----------
+     Dourado da parede (--gold-*): luz quente nos cantos, arcos finos e cartões
+     de vidro acesos no alto à esquerda, conforme a referência do Ryan. */
+  .processo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 22rem 17rem at 0% 8%, var(--gold-500), transparent 70%),
+      radial-gradient(ellipse 22rem 17rem at 100% 92%, var(--gold-500), transparent 70%);
+    opacity: 0.4;
+    /* desmaia nas bordas: sem isto a luz é cortada em linha reta */
+    mask-image: linear-gradient(transparent, black 22%, black 78%, transparent);
+  }
+  /* Só um trecho do círculo entra em cena, abraçando o canto. */
+  .processo-arco {
+    position: absolute;
+    width: 90rem;
+    height: 90rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--gold-500);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .processo-ouro {
+    color: var(--gold-400);
+    background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .processo-linha {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-500) 25%, var(--gold-400));
+  }
+  .processo-numero {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--gold-400);
+    background: var(--ink-950);
+    box-shadow: 0 0 0 8px var(--ink-950);
+    color: var(--gold-400);
+    font-weight: 700;
+    font-size: var(--text-xl);
+  }
+  .processo-card {
+    border-radius: var(--radius-xl);
+    border: 1px solid rgb(var(--gold-rgb) / 0.2);
+    background:
+      radial-gradient(ellipse 70% 90% at 0% 0%, rgb(var(--gold-rgb) / 0.2), transparent 70%),
+      var(--ink-850);
+  }
+
+  /* ---------- /aniversarios · pacotes ----------
+     O Ouro já nasce aceso e maior. Com mouse, o cartão apontado avança e os
+     outros recuam; no toque não há hover, e nada fica apagado. */
+  .pacotes > li {
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      opacity var(--duration-slow) var(--ease-out),
+      filter var(--duration-slow) var(--ease-out);
+  }
+  .pacote-ouro {
+    border-color: var(--brand);
+    background: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.2), transparent 60%), var(--ink-800);
+    box-shadow: 0 0 0 1px var(--brand), 0 0 56px -10px var(--brand-glow);
+  }
+  @media (min-width: 768px) {
+    .pacotes > .pacote-ouro { transform: scale(1.05); z-index: 1; }
+  }
+  @media (min-width: 768px) and (hover: hover) {
+    .pacotes:has(> li:hover) > li:not(:hover) {
+      opacity: 0.4;
+      filter: blur(2px);
+      transform: scale(0.97);
+    }
+    .pacotes > li:hover { transform: scale(1.06); z-index: 2; }
+  }
+
   /* ---------- Utilitários ---------- */
   .grain::after {
     content: '';

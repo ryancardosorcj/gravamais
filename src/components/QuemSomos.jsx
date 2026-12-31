@@ -13,7 +13,9 @@ import { SOCIOS } from '../data/site';
      · a pílula sobe para não cair na cabeça da Gabrieli;
      · "Quem somos" é alinhado à direita e dimensionado para que o "Q" nasça
        na altura do cotovelo do Ryan. */
-export default function QuemSomos() {
+/* `paragrafos`, `servicos` e `caixa` (opcionais) servem a /aniversarios: mesma cena, outro
+   texto, e sem o canto arredondado porque ali a seção seguinte também é escura. */
+export default function QuemSomos({ paragrafos = SOCIOS.paragrafos, servicos = SOCIOS.servicos, caixa = 'caixa-pe' }) {
   const reduz = useReducedMotion();
 
   const sobe = (delay = 0) => ({
@@ -30,10 +32,11 @@ export default function QuemSomos() {
       /* z-raised: o CTA âmbar é puxado para cima e passa POR BAIXO desta
          seção, então o amarelo é o que aparece nos cantos vazados aqui
          embaixo — não mais o off-white da página. */
-      className="caixa-pe relative z-raised flex min-h-dvh flex-col overflow-hidden"
+      className={`${caixa} relative z-raised flex min-h-dvh flex-col overflow-hidden`}
     >
       {/* Mobile: 1440×1920 (3:4) */}
       <img
+        loading="lazy"
         src="/equipe/casal-cena-mobile.jpg"
         alt="Gabrieli Ruivo e Ryan Cardoso, fundadores da GravaMais, diante de uma parede com o letreiro GravaMais"
         width="1440"
@@ -43,6 +46,7 @@ export default function QuemSomos() {
 
       {/* Desktop: 1920×1080 (16:9) */}
       <img
+        loading="lazy"
         src="/equipe/casal-cena.jpg"
         alt="Gabrieli Ruivo e Ryan Cardoso, fundadores da GravaMais, diante de uma parede com o letreiro GravaMais"
         width="1920"
@@ -72,7 +76,7 @@ export default function QuemSomos() {
       <div className="relative flex flex-1 flex-col px-6 pb-8 pt-8 sm:px-14 md:px-20 md:pb-16 md:pt-20 lg:px-28">
         <motion.div className="flex justify-center" {...sobe()}>
           <ul className="glass-dark flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full px-3 py-1.5 md:gap-x-4 md:px-7 md:py-2.5">
-            {SOCIOS.servicos.map((s, i) => (
+            {servicos.map((s, i) => (
               <li key={s} className="flex items-center gap-3">
                 {i > 0 && (
                   <span
@@ -132,7 +136,7 @@ export default function QuemSomos() {
           className="mt-7 space-y-3 text-[0.78rem] leading-relaxed text-white/85 sm:text-sm md:mt-9 md:space-y-4 md:text-base"
           {...sobe(0.34)}
         >
-          {SOCIOS.paragrafos.map((p, i) => (
+          {paragrafos.map((p, i) => (
             <p key={i} className={i === 0 ? 'font-semibold text-white' : undefined}>
               {p}
             </p>
